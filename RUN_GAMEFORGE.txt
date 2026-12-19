@@ -1,0 +1,45 @@
+GAMEFORGE - MYSQL WORKBENCH + JDBC BUILD
+
+Requirements:
+- JDK 8 or newer
+- Maven 3.8+
+- MySQL Server 8.0+ running
+- MySQL Workbench
+- Internet access on the first Maven build to download MySQL Connector/J
+
+1. Open MySQL Workbench and connect to your local MySQL Server.
+2. Open sql/gameforge_schema.sql and execute it (lightning bolt).
+   This creates the gameforge database and the users and scores tables.
+3. Configure the JDBC login before running the Java application:
+   PowerShell (current terminal only):
+     $env:GAMEFORGE_DB_USER="root"
+     $env:GAMEFORGE_DB_PASSWORD="YOUR_MYSQL_ROOT_PASSWORD"
+   Replace the password with the password you set for MySQL Server.
+   If your MySQL account has no password, set it to an empty string:
+     $env:GAMEFORGE_DB_PASSWORD=""
+   Optional URL override:
+     $env:GAMEFORGE_DB_URL="jdbc:mysql://localhost:3306/gameforge?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+
+4. Open PowerShell in the folder containing pom.xml and run:
+     mvn clean compile
+     mvn exec:java
+
+On launch, GameForge displays a short introduction and getting-started guide.
+Confirm "Let's start" to continue.
+- New player: choose 1. Register, create an account, then choose 2. Login.
+- Returning player: choose 2. Login with the existing username/email and password.
+- Choose 0 to exit; GameForge asks for confirmation before closing.
+Passwords are stored as PBKDF2-HMAC-SHA256 hashes with unique random salts; plaintext passwords are not stored.
+Accounts and scores are stored in MySQL database `gameforge` through JDBC.
+Refresh the Schemas panel in Workbench; inspect `gameforge.users` and `gameforge.scores`.
+
+Difficulty rules:
+- Number Guessing: Easy 1-10 / 7 attempts; Medium 1-50 / 6 attempts; Hard 1-100 / 4 attempts.
+- Memory Game: Easy 3 short rounds; Medium 4 rounds; Hard 5 rounds, with longer sequences at higher tiers.
+- Hangman: Easy words + 8 misses; Medium words + 6 misses; Hard advanced words + 4 misses.
+- Word Scramble: different word sets by difficulty.
+Other games retain their current game-specific rules and use the selected tier's score multiplier until their mechanics are individually tuned.
+
+Existing progression files are maintained by the existing progression service.
+
+Account menu and authentication prompts use colored ANSI console output. Use a modern PowerShell terminal for best color support.
